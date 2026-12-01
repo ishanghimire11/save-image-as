@@ -13,7 +13,7 @@ export default defineConfig({
     description:
       "Right-click any image to save it as PNG, JPG or WebP. Converted on your device. No tracking, no data collected.",
     minimum_chrome_version: "116",
-    permissions: ["contextMenus", "downloads", "offscreen", "storage", "activeTab"],
+    permissions: ["contextMenus", "downloads", "offscreen", "storage", "activeTab", "scripting"],    
     optional_host_permissions: ["<all_urls>"],
     action: { default_title: "Save Image As – settings" },
     icons: {

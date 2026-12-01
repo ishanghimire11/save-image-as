@@ -2,7 +2,7 @@
   "name": "save-image-as",
   "description": "Right-click any image to save it as PNG, JPG or WebP. Converted on your device.",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "scripts": {
     "dev": "wxt",
