@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Allow access to this site's images</title>
+  </head>
+  <body>
+    <main class="p-5">
+      <h1 class="text-xl font-semibold">One more step</h1>
+      <p class="muted mt-2">
+        <strong id="site" class="text-slate-900 dark:text-zinc-100">This site</strong> doesn't let extensions read its images by default.
+        Allow access so this image can be converted.
+      </p>
+      <p class="muted mt-3 text-sm">
+        The image is converted on your device. Nothing is uploaded or tracked. You can remove access anytime in settings.
+      </p>
+      <p class="mt-4 flex flex-wrap gap-2">
+        <button class="btn btn-primary" id="allow-site">Allow this site</button>
+        <button class="btn" id="allow-all">Allow all sites</button>
+        <button class="btn" id="cancel">Cancel</button>
+      </p>
+      <p class="status mt-3" id="status" role="status"></p>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

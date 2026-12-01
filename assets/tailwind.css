@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* Light/dark follows the system setting (Tailwind's default `dark:` behavior). */
+
+@layer base {
+  body {
+    @apply bg-white text-slate-900 antialiased dark:bg-zinc-900 dark:text-zinc-100;
+  }
+}
+
+@layer components {
+  .card {
+    @apply divide-y divide-slate-200 rounded-xl border border-slate-200 px-4 dark:divide-zinc-700 dark:border-zinc-700;
+  }
+  .row {
+    @apply flex items-center justify-between gap-4 py-3;
+  }
+  .hint {
+    @apply block text-xs font-normal text-slate-500 dark:text-zinc-400;
+  }
+  .muted {
+    @apply text-slate-500 dark:text-zinc-400;
+  }
+  .section-title {
+    @apply mt-8 mb-2 text-sm font-semibold;
+  }
+  .field {
+    @apply rounded-md border border-slate-300 bg-white px-2 py-1 text-sm dark:border-zinc-600 dark:bg-zinc-900;
+  }
+  .btn {
+    @apply cursor-pointer rounded-lg border border-slate-300 px-3.5 py-2 text-sm font-medium hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-600 dark:hover:bg-zinc-800;
+  }
+  .btn-primary {
+    @apply border-blue-600 bg-blue-600 text-white hover:bg-blue-700 dark:border-blue-500 dark:bg-blue-500 dark:text-zinc-950 dark:hover:bg-blue-400;
+  }
+  .status {
+    @apply min-h-6 text-sm text-green-700 dark:text-green-400;
+  }
+}

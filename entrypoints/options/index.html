@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Save Image As – Settings</title>
+    <meta name="manifest.open_in_tab" content="true" />
+  </head>
+  <body>
+    <main class="mx-auto max-w-2xl px-6 pt-8 pb-12">
+      <h1 class="text-2xl font-semibold">Save Image As</h1>
+      <p class="muted mt-1">Right-click any image and choose <strong>Save image as</strong>. Settings save automatically.</p>
+
+      <h2 class="section-title">Right-click menu</h2>
+      <section class="card">
+        <div class="row">
+          <label for="menuMode" class="font-medium">Menu style
+            <small class="hint">Choose a format each time, or one quick item for your default.</small>
+          </label>
+          <select id="menuMode" class="field">
+            <option value="submenu">PNG / JPG / WebP submenu</option>
+            <option value="single">One item: default format</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="defaultFormat" class="font-medium">Default format</label>
+          <select id="defaultFormat" class="field">
+            <option value="png">PNG</option>
+            <option value="jpg">JPG</option>
+            <option value="webp">WebP</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="askWhereToSave" class="font-medium">Ask where to save each file
+            <small class="hint">On by default, like Chrome's own "Save image as". Off: files go straight to your Downloads folder.</small>
+          </label>
+          <input type="checkbox" id="askWhereToSave" class="size-4 accent-blue-600" />
+        </div>
+      </section>
+
+      <h2 class="section-title">Quality</h2>
+      <section class="card">
+        <div class="row">
+          <label for="jpgQuality" class="font-medium">JPG quality</label>
+          <span class="flex items-center gap-3">
+            <input type="range" id="jpgQuality" min="50" max="100" step="1" class="w-40 accent-blue-600" />
+            <output for="jpgQuality" id="jpgQualityOut" class="w-8 text-right tabular-nums"></output>
+          </span>
+        </div>
+        <div class="row">
+          <label for="webpQuality" class="font-medium">WebP quality</label>
+          <span class="flex items-center gap-3">
+            <input type="range" id="webpQuality" min="50" max="100" step="1" class="w-40 accent-blue-600" />
+            <output for="webpQuality" id="webpQualityOut" class="w-8 text-right tabular-nums"></output>
+          </span>
+        </div>
+        <div class="row">
+          <label for="jpgBackground" class="font-medium">JPG background
+            <small class="hint">JPG can't be transparent. Transparent areas get this color.</small>
+          </label>
+          <input type="color" id="jpgBackground" class="h-8 w-12 cursor-pointer rounded border border-slate-300 dark:border-zinc-600" />
+        </div>
+      </section>
+      <p class="status mt-2" id="status" role="status"></p>
+
+      <h2 class="section-title">Sites you've allowed</h2>
+      <p class="muted text-sm">Some sites block extensions from reading their images. When that happens, we ask before reading that one site. Remove access here anytime.</p>
+      <ul class="card mt-3" id="sites"></ul>
+
+      <h2 class="section-title">Privacy</h2>
+      <p class="muted text-sm">
+        Images are converted on your device. This extension has no analytics, no tracking and no servers.
+        The only network request it makes is fetching the image you right-clicked.
+      </p>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
