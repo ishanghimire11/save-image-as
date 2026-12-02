@@ -8,10 +8,9 @@ export default defineConfig({
     plugins: [tailwindcss()],
   }),
   manifest: {
-    name: "Save Image As PNG, JPG & WebP – Private",
+    name: "Save Image As PNG, JPG & WebP",
     short_name: "Save Image As",
-    description:
-      "Right-click any image to save it as PNG, JPG or WebP. Converted on your device. No tracking, no data collected.",
+    description: "Right-click any image to save it as PNG, JPG or WebP. Works on AI-generated images too. Converted on your device, nothing uploaded.",
     minimum_chrome_version: "116",
     permissions: ["contextMenus", "downloads", "offscreen", "storage", "activeTab", "scripting"],    
     optional_host_permissions: ["<all_urls>"],

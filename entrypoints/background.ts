@@ -112,6 +112,7 @@ async function handleSave(srcUrl: string, formatKey: FormatKey, page?: PageConte
     }
     throw new Error(result.message || "Could not convert this image.");
   }
+
   await browser.downloads.download({
     url: result.dataUrl,
     filename: buildFilename(srcUrl, format.ext),
@@ -186,12 +187,15 @@ async function ensureOffscreen(): Promise<void> {
 
 async function openGrantPage(srcUrl: string, formatKey: FormatKey, originPattern: string): Promise<void> {
   const params = new URLSearchParams({ srcUrl, formatKey, origin: originPattern });
-  await browser.windows.create({
-    url: `${browser.runtime.getURL("/grant.html")}?${params}`,
-    type: "popup",
-    width: 460,
-    height: 360,
-  });
+  await openPopup(`${browser.runtime.getURL("/grant.html")}?${params}`, 460, 360);
+}
+
+// Opens a small popup window centred over the browser window the user is looking at.
+async function openPopup(url: string, width: number, height: number): Promise<void> {
+  const win = await browser.windows.getLastFocused().catch(() => undefined);
+  const left = win?.left !== undefined && win.width ? Math.round(win.left + (win.width - width) / 2) : undefined;
+  const top = win?.top !== undefined && win.height ? Math.round(win.top + (win.height - height) / 3) : undefined;
+  await browser.windows.create({ url, type: "popup", width, height, left, top });
 }
 
 function showError(message: string, openWindow = false): void {
@@ -201,12 +205,7 @@ function showError(message: string, openWindow = false): void {
   if (openWindow) {
     // Make the error visible even if the toolbar icon isn't pinned.
     const params = new URLSearchParams({ message });
-    void browser.windows.create({
-      url: `${browser.runtime.getURL("/notice.html")}?${params}`,
-      type: "popup",
-      width: 460,
-      height: 260,
-    });
+    void openPopup(`${browser.runtime.getURL("/notice.html")}?${params}`, 460, 260);
   }
 }
 
