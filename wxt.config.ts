@@ -1,8 +1,6 @@
 import { defineConfig } from "wxt";
 import tailwindcss from "@tailwindcss/vite";
 
-// See https://wxt.dev/api/config.html
-// Version comes from package.json ("version").
 export default defineConfig({
   vite: () => ({
     plugins: [tailwindcss()],
