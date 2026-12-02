@@ -12,4 +12,4 @@ Last updated: December 1, 2026
 
 We do not sell, share or transfer any data, because we don't have any.
 
-Contact: [your email here]
+Contact: ishanghimire11@gmail.com
