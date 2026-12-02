@@ -1,4 +1,5 @@
 import "@/assets/tailwind.css";
+import { fitWindowToContent } from "@/utils/fit-window";
 import type { RetryRequest, RetryResponse } from "@/utils/messages";
 
 const params = new URLSearchParams(location.search);
@@ -32,3 +33,5 @@ async function requestAndRetry(origins: string[]): Promise<void> {
 document.getElementById("allow-site")!.addEventListener("click", () => void requestAndRetry([origin]));
 document.getElementById("allow-all")!.addEventListener("click", () => void requestAndRetry(["<all_urls>"]));
 document.getElementById("cancel")!.addEventListener("click", () => window.close());
+
+void fitWindowToContent();
